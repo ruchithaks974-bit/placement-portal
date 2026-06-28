@@ -1,36 +1,42 @@
 import axios from "axios";
-import {useEffect,useState} from "react";
+import { useEffect, useState } from "react";
 
-function PlacementDashboard(){
+function PlacementDashboard() {
+  const [students, setStudents] = useState([]);
 
-useEffect(()=>{
+  useEffect(() => {
+    axios
+      .get("http://localhost:5000")
+      .then((res) => {
+        console.log(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, []);
 
-axios.get("http://localhost:5000")
-.then(res=>{
-console.log(res.data);
-})
-.catch(err=>{
-console.log(err);
-})
-
-},[])
-
-const [students,setStudents] = useState([]);
-
-useEffect(()=>{
+  useEffect(() => {
     fetch("http://localhost:5000/api/students")
-    .then(res=>res.json())
-    .then(data=>{
+      .then((res) => res.json())
+      .then((data) => {
         setStudents(data);
-    })
-},[]);
+      });
+  }, []);
 
-{
-students.map((student,index)=>(
-<div key={index}>
-<h3>{student.name}</h3>
-<p>{student.email}</p>
-<p>{student.branch}</p>
-</div>
-))
+  return (
+    <div>
+      <h2>Placement Dashboard</h2>
+
+      {students.map((student, index) => (
+        <div key={index}>
+          <h3>{student.name}</h3>
+          <p>{student.email}</p>
+          <p>{student.branch}</p>
+          <hr />
+        </div>
+      ))}
+    </div>
+  );
 }
+
+export default PlacementDashboard;
